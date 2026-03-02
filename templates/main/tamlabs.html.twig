@@ -1,0 +1,102 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}FTIC - PROGRAMS NEWS{% endblock %}
+
+{% block body %}
+
+
+<main class="main">
+
+    <!-- breadcrumb -->
+    <div class="site-breadcrumb" style="background: url({{ asset('/eduka/img/slider/slide1-1.png') }})">
+        <div class="container">
+            <h2 class="breadcrumb-title"><i class="far fa-book-open-reader"></i> TAMLABS</h2>
+        </div>
+    </div>
+    <!-- breadcrumb end -->
+
+    <!-- event area -->
+    {# <div class="event-area bg pt-80 pb-80">
+        <div class="container">
+
+            <div class="row">
+            
+                {% for t in teams %}
+
+                    <div class="col-lg-4">
+                        <div class="event-item wow fadeInDown" data-wow-delay=".25s">
+                            <div class="event-img">
+                                <img src="{{ t.image }}" alt="">
+                            </div>
+                            <div class="event-info">
+                            <br>
+                                <h4 class="event-title"><a href="{{ path('ftic_program') }}"> {{ t.startupname }} </a></h4>
+                                <strong>{{ t.productname }}</strong>
+                                <br><hr><br>
+                                <p> {{ t.productdescription }} </p>
+                            </div>
+                        </div>
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+    </div> #}
+    <!-- event area end -->
+
+    <!-- team single -->
+
+            {% for t in teams %}
+                {% if loop.index is odd %}
+                    <div class="team-single pt-30 pb-20">
+                        <div class="container">
+                            <div class="row align-items-center">
+                                <div class="col-md-4">
+                                    <div class="team-single-img">
+                                        <img src="{{ t.image }}" alt="">
+                                    </div>
+                                </div>
+                                <div class="col-md-8">
+                                    <div class="team-details">
+                                        <h3>{{ t.startupname }}</h3>
+                                        <strong>{{ t.productname }}</strong>
+                                        <p class="mt-3">
+                                            {{ t.productdescription }}
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                {% else %}
+                    <div class="team-single pt-30 pb-20">
+                        <div class="container">
+                            <div class="row align-items-center">
+                                <div class="col-md-8">
+                                    <div class="team-details">
+                                        <h3>{{ t.startupname }}</h3>
+                                        <strong>{{ t.productname }}</strong>
+                                        <p class="mt-3">
+                                            {{ t.productdescription }}
+                                        </p>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="team-single-img">
+                                        <img src="{{ t.image }}" alt="">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                {% endif %}
+            {% endfor %}
+                
+    <!-- team single end -->
+
+</main>
+
+
+{% endblock %}

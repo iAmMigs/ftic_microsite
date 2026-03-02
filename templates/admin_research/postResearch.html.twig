@@ -1,0 +1,131 @@
+{% extends 'base-adm.html.twig' %}
+
+{% block title %}ADMIN - FEU TECH{% endblock %}
+
+
+{% block body %}
+
+<main class="main">
+
+    <!-- breadcrumb -->
+    <div class="site-breadcrumb" style="background: url({{ asset('/eduka/img/breadcrumb/sample1.jpg') }})">
+        <div class="container">
+            <h2 class="breadcrumb-title">RESEARCH</h2>
+        </div>
+    </div>
+    <!-- breadcrumb end -->
+
+    <!-- application -->
+    <div class="application bg pt-80 pb-80">
+        <div class="container">
+
+        <!-- Flash Message -->
+        {% for message in app.flashes('message') %}
+            <div class="alert alert-success">
+                {{ message }}
+            </div>
+        {% endfor %}
+
+        <!-- Error Message -->
+        {% if form.imgbanner.vars.errors|length %}
+            <div class="alert alert-danger">
+                {% for error in form.imgbanner.vars.errors %}
+                    {{ error.message }}
+                {% endfor %}
+            </div>
+        {% endif %}
+
+            <div class="application-form">
+                <h3>
+                    <center> {{ form.vars.data.id is null ? 'CREATE NEWS' : 'UPDATE NEWS' }} </center>
+                </h3>
+                {{ form_start(form) }}
+
+                    <div class="row">
+                        {# <h5 class="mb-3"> Please fill </h5> #}
+                        <div class="col-lg-12">
+                            <div class="form-group">
+                                {# <label>Title</label> #}
+                                {{ form_widget(form.title) }}
+                            </div>
+                        </div>
+                        <div class="col-lg-12">
+                            <div class="form-group">
+                                {# <label>Summary</label> #}
+                                {{ form_widget(form.summary) }}
+                            </div>
+                        </div>
+                        <div class="col-lg-12">
+                            <div class="form-group">
+                                {# <label>Description</label> #}
+                                {{ form_row(form.description) }}
+                            </div>
+                        </div>
+                        <div class="col-lg-6">
+                            <div class="form-group">
+                                <label>Date</label>
+                                {{ form_widget(form.date) }}
+                            </div>
+                        </div>
+                        <div class="col-lg-6">
+                            <div class="form-group">
+                                {# {{ form_errors(form.imgbanner) }} ✅ shows validation errors #}
+                                <label>Image Banner</label>
+                                {{ form_widget(form.imgbanner) }}
+                                <div id="photohelp" class="form-text">Please upload a photo sized 750 × 500 pixels (maximum file size: 7 MB).</div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-lg-12">
+                            <button type="submit" class="theme-btn">
+                                {{ form.vars.data.id is null ? 'Save News' : 'Update News' }}
+                            <i class="fas fa-arrow-right-long"></i>
+                            </button>
+                        </div> 
+
+                        {% if news is defined and news.imgbanner is not empty %}
+                        <div class="col-lg-12">
+                            <div class="form-group">
+                                <center>
+                                <h3> Current Image Banner </h3>
+                                    {# <img src="{{ asset('/eduka/img/blog/01.jpg') }}" alt="Thumb"> #}
+                                    <img src="{{ news.imgbanner }}" alt="Thumb">
+                                </center>
+                            </div>
+                        </div>
+                        
+                        {% else %}
+
+                            {# <p>No image available</p> #}
+
+                        {% endif %}
+
+                    </div>
+
+                {{ form_end(form) }}
+                {# {{ ckeditor_js() }} #}
+            </div>
+        </div>
+    </div>
+    <!-- application end-->
+
+</main>
+
+<script src="https://cdn.ckeditor.com/4.22.1/full/ckeditor.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        if (typeof CKEDITOR !== 'undefined') {
+            // Replace the field id (check your inspector to confirm the ID)
+            CKEDITOR.replace('{{ form.description.vars.id }}', {
+                removePlugins: 'exportpdf',
+                height: 400,
+                versionCheck: false // ✅ disables version check to cke4.ckeditor.com
+            });
+            console.log('CKEditor initialized manually.');
+        } else {
+            console.error('CKEditor not loaded.');
+        }
+    });
+</script>
+
+{% endblock %}

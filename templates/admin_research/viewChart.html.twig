@@ -1,0 +1,121 @@
+{% extends 'base-adm.html.twig' %}
+
+{% block title %}ADMIN - FEU TECH{% endblock %}
+
+{% block body %}
+
+<!-- breadcrumb -->
+<div class="site-breadcrumb" style="background: url({{ asset('/eduka/img/breadcrumb/sample1.jpg') }})">
+    <div class="container">
+        <h2 class="breadcrumb-title">ORGANIZATION CHART</h2>
+    </div>
+</div>
+<!-- breadcrumb end -->
+
+<!-- team-area -->
+<div class="team-area2 bg pt-80 pb-80">
+    <div class="container">
+        <div class="col-lg-12">
+            <div class="row">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <span class="site-title-tagline"><i class="far fa-book-open-reader"></i> Our Team</span>
+                    <a href="{{ path('admin_addTeam') }}" class="theme-btn">
+                        <i class="bi bi-plus"></i> Add 
+                    </a>
+                </div>
+            </div>
+
+            <!-- Flash Message -->
+            {% for message in app.flashes('message') %}
+                <div class="alert alert-success">
+                    {{ message }}
+                </div>
+            {% endfor %}
+
+            <!-- IMG SIZES 570x570 -->
+            <div class="row">
+            
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <span class="site-title-tagline"> Innovation and Research</span>
+                </div>
+
+                {% for ir in innovResearch %}
+
+                    <div class="col-md-6 col-lg-4">
+                        <div class="team-item wow fadeInUp" data-wow-delay=".25s">
+                            <div class="team-img">
+                                <img src="{{ ir.image }}" alt="thumb">
+                            </div>
+                            <div class="team-content">
+                                <div class="team-bio">
+                                    <h5><a href="teacher-single.html">{{ ir.fullname }}</a></h5>
+                                    <span>{{ ir.designation }}</span>
+                                </div>
+                            </div>
+                            <div class="event-btn">
+                                <a href="{{ path('admin_editTeam',{id: ir.id}) }}" class="theme-btn">Edit</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                {% endfor %}
+                    
+                
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <span class="site-title-tagline"> Innovation</span>
+                </div>
+
+                {% for i in innov %}
+
+                    <div class="col-md-6 col-lg-4">
+                        <div class="team-item wow fadeInUp" data-wow-delay=".25s">
+                            <div class="team-img">
+                                <img src="{{ i.image }}" alt="thumb">
+                            </div>
+                            <div class="team-content">
+                                <div class="team-bio">
+                                    <h5><a href="teacher-single.html">{{ i.fullname }}</a></h5>
+                                    <span>{{ i.designation }}</span>
+                                </div>
+                            </div>
+                            <div class="event-btn">
+                                <a href="{{ path('admin_editTeam',{id: i.id}) }}" class="theme-btn">Edit</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                {% endfor %}
+
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <span class="site-title-tagline"> Research</span>
+                </div>
+                
+                {% for r in research %}
+
+                    <div class="col-md-6 col-lg-4">
+                        <div class="team-item wow fadeInUp" data-wow-delay=".25s">
+                            <div class="team-img">
+                                <img src="{{ r.image }}" alt="thumb">
+                            </div>
+                            <div class="team-content">
+                                <div class="team-bio">
+                                    <h5><a href="teacher-single.html">{{ r.fullname }}</a></h5>
+                                    <span>{{ r.designation }}</span>
+                                </div>
+                            </div>
+                            <div class="event-btn">
+                                <a href="{{ path('admin_editTeam',{id: r.id}) }}" class="theme-btn">Edit</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                {% endfor %}
+
+            </div>
+
+        </div>
+    </div>
+</div>
+<!-- team-area end -->
+
+{% endblock %}

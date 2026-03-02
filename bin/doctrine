@@ -1,0 +1,29 @@
+#!/usr/bin/env php
+<?php
+
+use Doctrine\ORM\Tools\Console\ConsoleRunner;
+use Doctrine\ORM\Tools\Console\EntityManagerProvider\SingleManagerProvider;
+use Symfony\Component\Dotenv\Dotenv;
+
+require __DIR__ . '/../vendor/autoload.php';
+
+// Load environment variables from .env
+$dotenv = new Dotenv();
+$envFile = __DIR__ . '/../.env';
+if (file_exists($envFile)) {
+    $dotenv->loadEnv($envFile);
+}
+
+// Get environment and debug mode
+$env = $_SERVER['APP_ENV'] ?? $_ENV['APP_ENV'] ?? 'dev';
+$debug = ($_SERVER['APP_DEBUG'] ?? $_ENV['APP_DEBUG'] ?? '0') === '1';
+
+// Boot Symfony Kernel
+$kernel = new \App\Kernel($env, $debug);
+$kernel->boot();
+
+// Get the EntityManager
+$entityManager = $kernel->getContainer()->get('doctrine')->getManager();
+
+// Run Doctrine CLI
+ConsoleRunner::run(new SingleManagerProvider($entityManager));

@@ -1,0 +1,109 @@
+{% extends 'base-adm.html.twig' %}
+
+{% block title %}ADMIN - FEU TECH{% endblock %}
+
+{% block body %}
+
+
+<main class="main">
+
+
+    <!-- event single area -->
+    <div class="event-single-area bg pt-80 pb-80">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12 text-end">
+                    <a href="{{ path('admin_viewNews') }}" class="share-link">
+                        <i class="far fa-arrow-left"></i> View All News
+                    </a>
+                </div>
+                {# <a href="{{ path('admin_viewNews') }}" class="share-link"><i class="far fa-arrow-left"></i> View All News</a> #}
+                <div class="col-lg-8">
+                    <div class="event-details">
+                        {# <img src="{{ asset('/eduka/img/event/single.jpg') }}" alt=""> #}
+                        {% if news.imgbanner %}
+                            <img src="{{ news.imgbanner }}" alt="News Image">
+                        {% else %}
+                            <div class="alert alert-warning mt-4">
+                                No Image for this News
+                            </div>
+                        {% endif %}
+
+                        <div class="my-4">
+                            <span class="site-title-tagline"><i class="far fa-book-open-reader"></i> {{ news.title }} </span>
+                        </div>
+                        
+                        <div class="my-4">
+                            <p> {{ news.summary }} </p>
+                        </div>
+
+                        <div class="mb-4">
+                            <p> {{ news.description|raw }} </p>
+                        </div>
+
+                        {# <div class="row">
+                            <div class="col-md-6 mb-4">
+                                <img src="{{ asset('/eduka/img/event/01.jpg') }}" alt="">
+                                <div class="blog-meta">
+                                    <a href="#" class="share-link"><i class="far fa-note"></i> Edit Image</a>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-4">
+                                <img src="{{ asset('/eduka/img/event/02.jpg') }}" alt="">
+                                <div class="blog-meta">
+                                    <a href="#" class="share-link"><i class="far fa-note"></i> Edit Image</a>
+                                </div>
+                            </div>
+                        </div> #}
+
+                        {# <div class="mb-4">
+                            <h3 class="mb-2">Who This Event Is For?</h3>
+                            <p>
+                                Ggenerators on the Internet tend to repeat predefined chunks as necessary, making
+                                this the first true generator on the Internet. It uses a dictionary of over 200
+                                Latin words, combined with a handful of model sentence structures, to generate Lorem
+                                Ipsum which looks reasonable. The generated Lorem Ipsum is therefore always free
+                                from repetition, injected humour, or non-characteristic words etc.
+                            </p>
+                        </div> #}
+
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="widget event-single-info">
+                        <h4 class="widget-title">Title</h4>
+                        <p>
+                            {{ news.title }}
+                        </p>
+                        {# <h4 class="widget-title">Event Summary</h4>
+                        <p>
+                            {{ news.summary }}
+                        </p> #}
+                        <div class="event-content">
+                            <div class="event-content-single">
+                                <h5><a href="#">Date</a></h5>
+                                <p><i class="far fa-calendar-alt"></i> {{ news.date|date('F d, Y') }}</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    {# <div class="widget event-author">
+                        <h4 class="widget-title">Event Organizer</h4>
+                        <div class="event-author-info">
+                            <img src="assets/img/event/author.jpg" alt="">
+                            <h5>Richard M Bell</h5>
+                            <p>It is a long established fact that a reader will be distracted by the readable
+                                content of a page when looking at its layout.</p>
+                        </div>
+                    </div> #}
+
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- event single area end -->
+
+</main>
+
+
+{% endblock %}

@@ -1,0 +1,133 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}FTIC - FACILITIES{% endblock %}
+
+{% block body %}
+
+<main class="main">
+
+    <!-- breadcrumb -->
+    <div class="site-breadcrumb" style="background: url({{ asset('/eduka/img/slider/slide1-1.png') }})">
+        <div class="container">
+            <h2 class="breadcrumb-title"><i class="far fa-book-open-reader"></i> FACILITIES</h2>
+        </div>
+    </div>
+    <!-- breadcrumb end -->
+
+    <!-- portfolio-area -->
+    <div class="portfolio-area bg pt-80 pb-80">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-6 mx-auto">
+                    <div class="site-heading text-center">
+                        {# <span class="site-title-tagline">Explore Our Facilities</span> #}
+                        <h2 class="site-title"><span>Explore Our Facilities</span></h2>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="portfolio-item">
+                        <div class="portfolio-img">
+                            <img src="{{ asset('/eduka/img/portfolio/f1.jpg') }}" alt="">
+                        </div>
+                        <div class="portfolio-content">
+                            <div class="portfolio-info">
+                                <div class="portfolio-title-info">
+                                    <h5 class="portfolio-subtitle"><span>//</span> Facilities</h5>
+                                    <h4 class="portfolio-title">3D Printing</h4>
+                                </div>
+                                <a href="{{ path('facilities_3dprint') }}" class="portfolio-btn"><i class="far fa-arrow-right"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="portfolio-item">
+                        <div class="portfolio-img">
+                            <img src="{{ asset('/eduka/img/portfolio/f2.jpg') }}" alt="">
+                        </div>
+                        <div class="portfolio-content">
+                            <div class="portfolio-info">
+                                <div class="portfolio-title-info">
+                                    <h5 class="portfolio-subtitle"><span>//</span> Facilities</h5>
+                                    <h4 class="portfolio-title">Discussion Room</h4>
+                                </div>
+                                <a href="{{ path('facilities_droom') }}" class="portfolio-btn"><i class="far fa-arrow-right"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="portfolio-item">
+                        <div class="portfolio-img">
+                            <img src="{{ asset('/eduka/img/portfolio/f3.jpg') }}" alt="">
+                        </div>
+                        <div class="portfolio-content">
+                            <div class="portfolio-info">
+                                <div class="portfolio-title-info">
+                                    <h5 class="portfolio-subtitle"><span>//</span> Facilities</h5>
+                                    <h4 class="portfolio-title">Lounge - Events</h4>
+                                </div>
+                                <a href="{{ path('facilities_levents') }}" class="portfolio-btn"><i class="far fa-arrow-right"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="portfolio-item">
+                        <div class="portfolio-img">
+                            <img src="{{ asset('/eduka/img/portfolio/f4.jpg') }}" alt="">
+                        </div>
+                        <div class="portfolio-content">
+                            <div class="portfolio-info">
+                                <div class="portfolio-title-info">
+                                    <h5 class="portfolio-subtitle"><span>//</span> Facilities</h5>
+                                    <h4 class="portfolio-title">Lounge - Students</h4>
+                                </div>
+                                <a href="{{ path('facilities_lstudents') }}" class="portfolio-btn"><i class="far fa-arrow-right"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="portfolio-item">
+                        <div class="portfolio-img">
+                            <img src="{{ asset('/eduka/img/portfolio/f5.jpg') }}" alt="">
+                        </div>
+                        <div class="portfolio-content">
+                            <div class="portfolio-info">
+                                <div class="portfolio-title-info">
+                                    <h5 class="portfolio-subtitle"><span>//</span> Facilities</h5>
+                                    <h4 class="portfolio-title">Presentation Rooms</h4>
+                                </div>
+                                <a href="{{ path('facilities_proom') }}" class="portfolio-btn"><i class="far fa-arrow-right"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="portfolio-item">
+                        <div class="portfolio-img">
+                            <img src="{{ asset('/eduka/img/slider/slide1-1.png') }}" alt="">
+                        </div>
+                        <div class="portfolio-content">
+                            <div class="portfolio-info">
+                                <div class="portfolio-title-info">
+                                    <h5 class="portfolio-subtitle"><span>//</span> Facilities</h5>
+                                    <h4 class="portfolio-title">Reception</h4>
+                                </div>
+                                <a href="{{ path('facilities_reception') }}" class="portfolio-btn"><i class="far fa-arrow-right"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- portfolio-area end -->
+
+</main>
+
+
+{% endblock %}

@@ -1,0 +1,378 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}FTIC - FEU TECH{% endblock %}
+
+{% block body %}
+
+<!-- hero slider -->
+<div class="hero-section">
+    <div class="hero-slider owl-carousel owl-theme">
+        <div class="hero-single" style="background: url({{ asset('/eduka/img/slider/slide1-1.png') }})">
+            {# <br><br><br><br><br> #}
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-md-12 col-lg-8 mx-auto">
+                        <div class="hero-content text-center">
+                            {# <h6 class="hero-sub-title" data-animation="fadeInDown" data-delay=".25s">
+                                <i class="far fa-book-open-reader"></i>Welcome To Eduka!
+                            </h6> #}
+                            <br><br><br>
+                            <h2 class="hero-title" data-animation="fadeInRight" data-delay=".50s">
+                                WELCOME TO THE<br>
+                                <span>INNOVATION CENTER</span>
+                            </h2>
+                            <h3 data-animation="fadeInLeft" data-delay="1.75s" style="color:white;">
+                                Create. Innovate. Collaborate.
+                            </h3>
+                            <br><br>
+                            <br><br><br><br><br>
+                            {# <div class="hero-btn justify-content-center" data-animation="fadeInUp" data-delay="1s">
+                                <a href="about.html" class="theme-btn">About More<i
+                                        class="fas fa-arrow-right-long"></i></a>
+                                <a href="contact.html" class="theme-btn theme-btn2">Learn More<i
+                                        class="fas fa-arrow-right-long"></i></a>
+                            </div> #}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- hero slider end -->
+
+<!-- about area -->
+<div class="about-area py-120">
+    <div class="container">
+        <div class="row g-4 align-items-center">
+
+            <div class="col-lg-6">
+                <div class="about-left wow fadeInLeft" data-wow-delay=".25s">
+                    <div class="about-img">
+                        <div class="row g-4">
+                            {# <div class="col-md-6">
+                                <img class="img-1" src="{{ asset('/eduka/img/about/01.jpg') }}" alt="">
+                                <div class="about-experience mt-4">
+                                    <div class="about-experience-icon">
+                                        <img src="{{ asset('/eduka/img/icon/exchange-idea.svg') }}" alt="">
+                                    </div>
+                                    <b class="text-start">30 Years Of <br> Quality Service</b>
+                                </div>
+                            </div> #}
+                            <div class="col-md-12">
+                                <center>
+                                    <img src="{{ asset('/eduka/img/about/ftic_2.png') }}" style="max-width: 450px;" alt="">
+                                </center>
+                                {# <img class="img-3 mt-4" src="{{ asset('/eduka/img/about/03.jpg') }}" alt=""> #}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="about-right wow fadeInRight" data-wow-delay=".25s">
+                    <div class="site-heading mb-3">
+                        <span class="site-title-tagline"><i class="far fa-book-open-reader"></i> About Us</span>
+                        <h2 class="site-title">
+                            FEU Tech Innovation Center
+                            {# Our Edukation System <span>Inspires</span> You More. #}
+                        </h2>
+                    </div>
+                    <p class="about-text">
+                        The FEU Innovation Center, located in the City of Manila’s University Belt, is a leading ecosystem of learning support for 
+                        students, alumni, faculty, and employees who aim to incubate their business ideas or social enterprises. It fosters entrepreneurial 
+                        prospects by providing access to co-working spaces and a community of educators, industry mentors, professional service providers, and 
+                        potential angel investors.
+                    </p>
+                    <br>
+                    <p class="about-text">
+                        The Center aims to nurture creative, collaborative, socially conscious, solution-seeking, and innovative individuals who aspire to 
+                        contribute to the inclusive economic growth and social transformation of the Philippines.
+                    </p>
+                    <br>
+                    <p class="about-text">
+                        The Center is powered by the FEU Institute of Technology and FEU Manila and was launched in 2018. It is open to all FEU students, 
+                        faculty, alumni, and all who work in the FEU community.
+                    </p>
+                    <div class="about-bottom">
+                        <a href="{{ path('ftic_about') }}" class="theme-btn">Discover More<i
+                                class="fas fa-arrow-right-long"></i></a>
+                        <div class="about-phone">
+                            <div class="icon"><i class="fal fa-headset"></i></div>
+                            <div class="number">
+                                <span>Call Now</span>
+                                <h6>(02) 8281 8888 Local 251</h6>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+<!-- about area end -->
+
+
+<!-- NEWS / PROGRAMS area -->
+<div class="event-area bg pt-80 pb-80">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-6 mx-auto">
+                <div class="site-heading text-center">
+                    <span class="site-title-tagline"><i class="far fa-book-open-reader"></i> NEWS</span>
+                    <h2 class="site-title">View <span><a href="{{ path('ftic_viewNews') }}" class="theme-btn">all News</span></a></h2>
+                    {# <h2 class="site-title">Our <span> News</span></h2> #}
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            {% for n in news %}
+            <div class="col-lg-4">
+                <div class="event-item wow fadeInDown" data-wow-delay=".25s">
+                    <div class="event-location">
+                    </div>
+                    <div class="event-img">
+                        <img src="{{ n.imgbanner }}" alt="thumb">
+                    </div>
+                    <div class="event-info">
+                    <br>
+                        <h4 class="event-title"><a href="{{ path('ftic_viewSingleNews',{id: n.id}) }}"> {{ n.title }}</a></h4>
+
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        <div class="row">
+            <div class="col-lg-6 mx-auto">
+                <div class="site-heading text-center">
+                    <span class="site-title-tagline"><i class="far fa-book-open-reader"></i> PROGRAMS</span>
+                    <h2 class="site-title">View <span><a href="{{ path('ftic_programs') }}" class="theme-btn">all Programs</span></a></h2>
+                    {# <h2 class="site-title">Our <span> Programs</span></h2> #}
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            {% for p in programs %}
+            <div class="col-lg-4">
+                <div class="event-item wow fadeInDown" data-wow-delay=".25s">
+                    <div class="event-location">
+                    </div>
+                    <div class="event-img">
+                        <img src="{{ p.image }}" alt="">
+                    </div>
+                    <div class="event-info">
+                    <br>
+                        <h4 class="event-title"><a href="{{ path('ftic_viewProgram',{id: p.id}) }}">{{ p.progname }}</a></h4>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+    </div>
+</div>
+<!-- NEWS / PROGRAMS area end -->
+
+
+<!-- TEAM area -->
+<div class="about-area py-120">
+    <div class="container">
+        <div class="row g-4 align-items-center">
+
+            <div class="row">
+                <div class="col-lg-6 mx-auto">
+                    <div class="site-heading text-center">
+                        <span class="site-title-tagline"><i class="far fa-book-open-reader"></i> Our Team</span>
+                        <h2 class="site-title">Meet Our <span>Team</span></h2>
+                    </div>
+                </div>
+            </div>
+
+            <!-- IMG SIZES 570x570 -->
+            <div class="row">
+            
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <span class="site-title-tagline"> Innovation and Research</span>
+                </div>
+
+                {% for ir in innovResearch %}
+
+                    <div class="col-md-6 col-lg-4">
+                        <div class="team-item wow fadeInUp" data-wow-delay=".25s">
+                            <div class="team-img">
+                                <img src="{{ ir.image }}" alt="thumb">
+                            </div>
+                            <div class="team-content">
+                                <div class="team-bio">
+                                    <h5>{{ ir.fullname }}</h5>
+                                    <span>{{ ir.designation }}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                {% endfor %}
+                    
+                
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <span class="site-title-tagline"> Innovation</span>
+                </div>
+
+                {% for i in innov %}
+
+                    <div class="col-md-6 col-lg-4">
+                        <div class="team-item wow fadeInUp" data-wow-delay=".25s">
+                            <div class="team-img">
+                                <img src="{{ i.image }}" alt="thumb">
+                            </div>
+                            <div class="team-content">
+                                <div class="team-bio">
+                                    <h5>{{ i.fullname }}</h5>
+                                    <span>{{ i.designation }}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                {% endfor %}
+
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <span class="site-title-tagline"> Research</span>
+                </div>
+                
+                {% for r in research %}
+
+                    <div class="col-md-6 col-lg-4">
+                        <div class="team-item wow fadeInUp" data-wow-delay=".25s">
+                            <div class="team-img">
+                                <img src="{{ r.image }}" alt="thumb">
+                            </div>
+                            <div class="team-content">
+                                <div class="team-bio">
+                                    <h5>{{ r.fullname }}</h5>
+                                    <span>{{ r.designation }}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                {% endfor %}
+
+            </div>
+            
+        </div>
+    </div>
+</div>
+<!-- TEAM area end -->
+
+<!-- contact area -->
+<div class="contact-area bg pt-80 pb-80">
+    <div class="container">
+        <div class="contact-content">
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="contact-info">
+                        <div class="contact-info-icon">
+                            <i class="fal fa-map-location-dot"></i>
+                        </div>
+                        <div class="contact-info-content">
+                            <h5>Office Address</h5>
+                            <p>5th Floor FEU Manila Engineering Building, Dr. Nicanor Reyes Sr. Street, Sampaloc, Manila, Philippines</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="contact-info">
+                        <div class="contact-info-icon">
+                            <i class="fal fa-alarm-clock"></i>
+                        </div>
+                        <div class="contact-info-content">
+                            <h5>Open Time</h5>
+                            <p>Mon - Fri (8:00AM - 5:00PM)</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="contact-info">
+                        <div class="contact-info-icon">
+                            <i class="fal fa-phone-volume"></i>
+                        </div>
+                        <div class="contact-info-content">
+                            <h5>Call Us</h5>
+                            <p>(02) 8281 8888 Local 251</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="contact-info">
+                        <div class="contact-info-icon">
+                            <i class="fal fa-envelopes"></i>
+                        </div>
+                        <div class="contact-info-content">
+                            <h5>Email Us</h5>
+                            <p>innovate@fit.edu.ph</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {# <div class="contact-wrapper">
+            <div class="row">
+                <div class="col-lg-5">
+                    <div class="contact-img">
+                        <img src="{{ asset('/eduka/img/contact/contact.png') }}" alt="">
+                    </div>
+                </div>
+                <div class="col-lg-7 align-self-center">
+                    <div class="contact-form">
+                        <div class="contact-form-header">
+                            <h2>Get In Touch</h2>
+                            <p>It is a long established fact that a reader will be distracted by the readable
+                                content of a page randomised words which don't look even slightly when looking at its layout. </p>
+                        </div>
+                        <form method="post" action="/eduka/assets/php/contact.php" id="contact-form">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <input type="text" class="form-control" name="name"
+                                            placeholder="Your Name" required>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <input type="email" class="form-control" name="email"
+                                            placeholder="Your Email" required>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <input type="text" class="form-control" name="subject"
+                                    placeholder="Your Subject" required>
+                            </div>
+                            <div class="form-group">
+                                <textarea name="message" cols="30" rows="5" class="form-control"
+                                    placeholder="Write Your Message"></textarea>
+                            </div>
+                            <button type="submit" class="theme-btn">Send
+                                Message <i class="far fa-paper-plane"></i></button>
+                            <div class="col-md-12 mt-3">
+                                <div class="form-messege text-success"></div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div> #}
+    </div>
+</div>
+<!-- end contact area -->
+
+<!-- map -->
+{# <div class="contact-map">
+    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3860.9114665036996!2d120.98862469999999!3d14.604119!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3397c9f8b14eb259%3A0xad4d12caac9a068e!2sFEU%20Institute%20of%20Technology!5e0!3m2!1sen!2sph!4v1762409360602!5m2!1sen!2sph" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+</div> #}
+
+{% endblock %}

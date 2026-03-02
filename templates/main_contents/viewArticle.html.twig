@@ -1,0 +1,105 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}FTIC - PROGRAM{% endblock %}
+
+{% block body %}
+
+<main class="main">
+
+    <!-- event single area -->
+    <div class="event-single-area py-120">
+        <div class="container">
+
+            <div class="row">
+                <div class="col-lg-8">
+                    <div class="event-details">
+                        <img src="{{ program.image }}" alt="">
+
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <span class="site-title-tagline"><i class="far fa-book-open-reader"></i> {{ article.title }} </span>
+                            <p> <i class="fal fa-calendar-alt"></i> {{ article.date|date('F d, Y') }} </p>
+                        </div>
+
+                        <div class="my-4">
+                            <p>{{ article.content|raw }}</p>
+
+                            <hr>
+                            <span class="site-title-tagline"><i class="far fa-book-open-reader"></i> Images </span> <br><br>
+                            {% if articleImages|length > 0 %}
+                                <div class="row">
+                                    {% for img in articleImages %}
+                                        <div class="col-md-6 mb-4">
+                                            <img src="{{ asset('uploads/img_article/' ~ img.image) }}" alt="{{ article.title }}">
+                                        </div>
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
+
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="widget event-single-info">
+                        <h4 class="widget-title">Program</h4>
+                        <p>
+                            {{ program.progname }}
+                        </p>
+                        <h4 class="widget-title">Description</h4>
+                        <p>
+                            {{ program.progdesc }}
+                        </p>
+
+                    </div>
+
+                </div>
+            </div>
+
+            {# {% if articlesWithImages is empty %}
+                <!-- <p>No articles yet for this program.</p>  --> 
+            {% else %}
+
+                <br><hr><br>
+
+                <div class="row">
+                    <div class="col-lg-6 mx-auto">
+                        <div class="site-heading text-center">
+                            <span class="site-title-tagline"><i class="far fa-book-open-reader"></i> Articles</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="articles-wrapper">
+                    {% include 'main_contents/_articles_section.html.twig' %}
+                </div>
+
+            {% endif %} #}
+            
+
+        </div>
+    </div>
+    <!-- event single area end -->
+
+    <script>
+    document.addEventListener('click', function (e) {
+        const link = e.target.closest('.pagination a');
+        if (link) {
+            e.preventDefault();
+            const url = link.getAttribute('href');
+
+            fetch(url, {
+                headers: { 'X-Requested-With': 'XMLHttpRequest' }
+            })
+            .then(response => response.text())
+            .then(html => {
+                document.querySelector('#articles-wrapper').innerHTML = html;
+                window.scrollTo({ top: document.querySelector('#articles-wrapper').offsetTop - 100, behavior: 'smooth' });
+            })
+            .catch(err => console.error('Pagination failed:', err));
+        }
+    });
+    </script>
+
+</main>
+
+
+{% endblock %}

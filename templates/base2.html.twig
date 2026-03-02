@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!-- meta tags -->
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="">
+    <meta name="keywords" content="">
+
+    <!-- title -->
+		<title>{% block title %}RESEARCH - FEU TECH{% endblock %}</title>
+
+    {# <link href="{{ asset('images/fitsealico1.ico') }}" rel="icon" type="image/x-icon" /> #}
+
+    <!-- favicon -->
+    <link rel="icon" type="image/x-icon" href="{{ asset('/eduka/img/logo/ftic_icon.png') }}">
+    {# <link rel="icon" type="image/x-icon" href="{{ asset('eduka/img/logo/favicon.png') }} assets/img/logo/favicon.png"> #}
+
+    <!-- css -->
+    <link rel="stylesheet" href="{{ asset('/eduka/css/bootstrap.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('/eduka/css/all-fontawesome.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('/eduka/css/animate.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('/eduka/css/magnific-popup.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('/eduka/css/owl.carousel.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('/eduka/css/style.css') }}">
+
+</head>
+<body class="home-3">
+
+    <!-- preloader -->
+    <div class="preloader">
+        <div class="loader-book">
+            <div class="loader-book-page"></div>
+            <div class="loader-book-page"></div>
+            <div class="loader-book-page"></div>
+        </div>
+    </div>
+    <!-- preloader end -->
+
+    
+    <!-- header area -->
+    <header class="header">
+
+        <!-- header top -->
+        {# <div class="header-top">
+            <div class="container">
+                <div class="header-top-wrap">
+                    <div class="header-top-left">
+                        <p class="header-top-news">Welcome! Get the latest updates and Eduka's response here.</p>
+                    </div>
+                    <div class="header-top-right">
+                        <div class="header-top-menu">
+                            <a href="#">Login</a>
+                            <a href="#">Safety & Security</a>
+                            <a href="#">Students</a>
+                            <a href="#">Help Desk</a>
+                            <a href="#">Alumni</a>
+                            <a href="#">Faculty</a>
+                            <a href="#">Sitemap</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div> #}
+
+        <div class="main-navigation">
+            <nav class="navbar navbar-expand-lg">
+                <div class="container position-relative">
+                    <a class="navbar-brand" href="{{ path('/ftic') }}">
+                        <img src="{{ asset('/eduka/img/logo/fticlogo.png') }}" alt="logo">
+                    </a>
+                    <div class="mobile-menu-right">
+                        {# <div class="search-btn">
+                            <button type="button" class="nav-right-link search-box-outer"><i
+                                    class="far fa-search"></i></button>
+                        </div> #}
+                        <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#main_nav" aria-expanded="false" aria-label="Toggle navigation">
+                            <span class="navbar-toggler-mobile-icon"><i class="far fa-bars"></i></span>
+                        </button>
+                    </div>
+                    <div class="collapse navbar-collapse" id="main_nav">
+                        <ul class="navbar-nav">
+                            <li class="nav-item"><a class="nav-link" href="{{ path('research_main') }}">Home</a></li>
+                            <li class="nav-item"><a class="nav-link" href="{{ path('research_agenda') }}">Research Agenda</a></li>
+                            <li class="nav-item"><a class="nav-link" href="{{ path('research_viewGpp') }}">Policies and Procedures</a></li>
+                            <li class="nav-item"><a class="nav-link" href="{{ path('research_ethics') }}">Ethics</a></li>
+                            <li class="nav-item"><a class="nav-link" href="{{ path('research_iproperty') }}">Intellectual Property</a></li>
+                            <li class="nav-item"><a class="nav-link" href="{{ path('research_activities') }}">Activities</a></li>
+                            {# <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" href="{{ path('research_activities') }}" data-bs-toggle="dropdown">Activities</a>
+                                <ul class="dropdown-menu fade-down">
+                                    <li><a class="dropdown-item" href="{{ path('research_main') }}">Gallery</a></li>
+                                    <li><a class="dropdown-item" href="{{ path('research_main') }}">Registration</a></li>
+                                </ul>
+                            </li> #}
+                            <li class="nav-item"><a class="nav-link" href="{{ path('ftic_main') }}"><i class="far fa-arrow-left"></i> Back to Innov Center</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+    <!-- header area end -->
+
+    <main class="main">
+        {% block body %}{% endblock %}
+    </main>
+
+    <!-- footer area -->
+    <footer class="footer-area">
+        <div class="footer-shape">
+            <img src="{{ asset('/eduka/img/shape/fticbg.png') }}" alt="">
+        </div>
+        <div class="footer-widget">
+            <div class="container">
+                <div class="row footer-widget-wrapper pt-100 pb-70">
+                    <div class="col-md-6 col-lg-6">
+                        <div class="footer-widget-box about-us">
+                            <a href="#" class="footer-logo">
+                                <img src="{{ asset('/eduka/img/logo/fticwhite.png') }}" alt="logo">
+                            </a>
+                            <ul class="footer-contact">
+                                <li><i class="far fa-phone"></i>(02) 8281 8888 Local 251</li>
+                                <li><i class="far fa-map-marker-alt"></i>5th Floor FEU Manila Engineering Building, Dr. Nicanor Reyes Sr. Street, Sampaloc, Manila, Philippines</li>
+                                <li><a href="mailto:research@feutech.edu.ph"><i
+                                            class="far fa-envelope"></i>research@feutech.edu.ph</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-6">
+                        <div class="footer-widget-box list">
+                            <h4 class="footer-widget-title">Quick Links</h4>
+                            <ul class="footer-list">
+                                <li><a href="{{ path('ftic_about') }}"><i class="fas fa-caret-right"></i> About Us</a></li>
+                                <li><a href="https://feutech.edu.ph/feutech/terms-and-conditions" target="_blank"><i class="fas fa-caret-right"></i> Terms and Conditions</a></li>
+                                <li><a href="https://feutech.edu.ph/feutech/privacy-policy" target="_blank"><i class="fas fa-caret-right"></i> Privacy policy</a></li>
+                                {# <li><a href="https://feutech.edu.ph/feutech/faqs" target="_blank"><i class="fas fa-caret-right"></i> FAQ's</a></li> #}
+                                <li><a href="{{ path('ftic_contact') }}"><i class="fas fa-caret-right"></i> Contact Us</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="copyright">
+            <div class="container">
+                <div class="copyright-wrapper">
+                    <div class="row">
+                        <div class="col-md-6 align-self-center">
+                            <p class="copyright-text">
+                                &copy; Copyright <span id="date"></span> <a href="#"> Eduka </a> All Rights Reserved.
+                            </p>
+                        </div>
+                        <div class="col-md-6 align-self-center">
+                            <ul class="footer-social">
+                                <li><a href="https://www.facebook.com/feutechinnovationcenter" target="_blank"><i class="fab fa-facebook-f"></i></a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- footer area end -->
+    
+    <!-- scroll-top -->
+    <a href="#" id="scroll-top"><i class="far fa-arrow-up-from-arc"></i></a>
+    <!-- scroll-top end -->
+
+    <!-- js -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+        document.querySelectorAll('.nav-item.dropdown > .nav-link').forEach(function(link) {
+            link.addEventListener('click', function (e) {
+            // If you click the link itself (not the dropdown items), go to its href.
+            if (this.getAttribute('data-bs-toggle') === 'dropdown') {
+                window.location = this.getAttribute('href');
+            }
+            });
+        });
+        });
+    </script>
+
+    <script src="{{ asset('/eduka/js/jquery-3.7.1.min.js') }}"></script>
+    <script src="{{ asset('/eduka/js/modernizr.min.js') }}"></script>
+    <script src="{{ asset('/eduka/js/bootstrap.bundle.min.js') }}"></script>
+    <script src="{{ asset('/eduka/js/imagesloaded.pkgd.min.js') }}"></script>
+    <script src="{{ asset('/eduka/js/jquery.magnific-popup.min.js') }}"></script>
+    <script src="{{ asset('/eduka/js/isotope.pkgd.min.js') }}"></script>
+    <script src="{{ asset('/eduka/js/jquery.appear.min.js') }}"></script>
+    <script src="{{ asset('/eduka/js/jquery.easing.min.js') }}"></script>
+    <script src="{{ asset('/eduka/js/owl.carousel.min.js') }}"></script>
+    <script src="{{ asset('/eduka/js/counter-up.js') }}"></script>
+    <script src="{{ asset('/eduka/js/wow.min.js') }}"></script>
+    <script src="{{ asset('/eduka/js/main.js') }}"></script>
+
+</body>
+
+</html>
+
+{# <html>
+    <head>
+        <meta charset="UTF-8">
+        <title>{% block title %}Welcome!{% endblock %}</title>
+        <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 128%22><text y=%221.2em%22 font-size=%2296%22>⚫️</text><text y=%221.3em%22 x=%220.2em%22 font-size=%2276%22 fill=%22%23fff%22>sf</text></svg>">
+        {% block stylesheets %}
+        {% endblock %}
+
+        {% block javascripts %}
+            {% block importmap %}{{ importmap('app') }}{% endblock %}
+        {% endblock %}
+    </head>
+    <body>
+        {% block body %}{% endblock %}
+    </body>
+</html> #}

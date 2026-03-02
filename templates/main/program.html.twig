@@ -1,0 +1,184 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}FTIC - PROGRAM{% endblock %}
+
+{% block body %}
+
+
+<main class="main">
+
+    <!-- event single area -->
+    <div class="event-single-area bg pt-80 pb-80">
+        <div class="container">
+
+            <div class="row">
+                <div class="col-lg-8">
+                    <div class="event-details">
+                        <img src="{{ asset('/eduka/img/event/TamLabs.png') }}" alt="">
+
+                        <div class="my-4">
+                            <h3 class="mb-2">TamLabs Session Highlights Social Entrepreneurship for Impactful Innovation</h3>
+                            <p>
+                                Last September 11, the FEU Tech Innovation Center (FTIC), in collaboration with the FEU Nicanor Reyes Memorial 
+                                Foundation, hosted a special #TamLabs session on Social Entrepreneurship earlier today, led by Bayan Academy’s 
+                                Program Director, Zaida Villanueva.
+                            </p>
+                        </div>
+
+                        <div class="mb-4">
+                            {# <h3 class="mb-2">Where The Event?</h3> #}
+                            <p>
+                                Our TamLabs startup teams, students, and associates gained valuable insights on how innovation and sustainable 
+                                business models can uplift communities and solve real-world challenges.
+                                <br><br>
+                                This session also marked a strategic shift toward building purpose-driven startups that blend innovation with social 
+                                value — a powerful step in shaping a more impactful entrepreneurial future. This is in line with FTIC’s efforts to 
+                                be the leading Technology Business Incubator (TBI) in the Philippines.
+                            </p>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-4">
+                                <img src="{{ asset('/eduka/img/event/tamlabs1.jpg') }}" alt="">
+                            </div>
+                            <div class="col-md-6 mb-4">
+                                <img src="{{ asset('/eduka/img/event/tamlabs2.jpg') }}" alt="">
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <h3 class="mb-2">Who This Event Is For?</h3>
+                            <p>
+                                Ggenerators on the Internet tend to repeat predefined chunks as necessary, making
+                                this the first true generator on the Internet. It uses a dictionary of over 200
+                                Latin words, combined with a handful of model sentence structures, to generate Lorem
+                                Ipsum which looks reasonable. The generated Lorem Ipsum is therefore always free
+                                from repetition, injected humour, or non-characteristic words etc.
+                            </p>
+                        </div>
+
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="widget event-single-info">
+                        <h4 class="widget-title">TamLabs</h4>
+                        <p>
+                            A flagship incubation program that nurtures student and alumni startups through mentorship, 
+                            training, and access to networks. It provides a structured path from idea validation to 
+                            prototype development and early-stage venture support.
+                        </p>
+                        <div class="event-content">
+                            <div class="event-content-single">
+                                <h5><a href="#">Date</a></h5>
+                                <p><i class="far fa-calendar-alt"></i> September 11, 2025</p>
+                            </div>
+                            {# <div class="event-content-single">
+                                <h5><a href="#">Event Time</a></h5>
+                                <p><i class="far fa-clock"></i> 08: 00 AM - 04:00 PM</p>
+                            </div>
+                            <div class="event-content-single">
+                                <h5><a href="#">Event Location</a></h5>
+                                <p><i class="far fa-map-marker-alt"></i> New York, USA</p>
+                            </div>
+                            <div class="event-content-single">
+                                <h5><a href="#">Event Cost</a></h5>
+                                <p><i class="far fa-usd-circle"></i> 150</p>
+                            </div>
+
+                            <a href="#" class="theme-btn mt-4">Book Now <i class="fas fa-arrow-right-long"></i></a> #}
+                        </div>
+                    </div>
+                    {# <div class="widget event-author">
+                        <h4 class="widget-title">Event Organizer</h4>
+                        <div class="event-author-info">
+                            <img src="{{ asset('/eduka/img/event/author.jpg') }}" alt="">
+                            <h5>Richard M Bell</h5>
+                            <p>It is a long established fact that a reader will be distracted by the readable
+                                content of a page when looking at its layout.</p>
+                        </div>
+                    </div> #}
+                </div>
+            </div>
+            
+            <br><hr><br>
+
+            <div class="row">
+                <div class="col-lg-6 mx-auto">
+                    <div class="site-heading text-center">
+                        <span class="site-title-tagline"><i class="far fa-book-open-reader"></i> Latest *Article*</span>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6 col-lg-4">
+                    <div class="blog-item wow fadeInUp" data-wow-delay=".25s">
+                        <div class="blog-date"><i class="fal fa-calendar-alt"></i> June 18, 2024</div>
+                        <div class="blog-item-img">
+                            <img src="{{ asset('/eduka/img/blog/01.jpg') }}" alt="Thumb">
+                        </div>
+                        <div class="blog-item-info">
+                            <h4 class="blog-title">
+                                <a href="blog-single.html">There are many variations passage have suffered available.</a>
+                            </h4>
+                            <a class="theme-btn" href="blog-single.html">Read More<i class="fas fa-arrow-right-long"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="blog-item wow fadeInUp" data-wow-delay=".25s">
+                        <div class="blog-date"><i class="fal fa-calendar-alt"></i> June 18, 2024</div>
+                        <div class="blog-item-img">
+                            <img src="{{ asset('/eduka/img/blog/01.jpg') }}" alt="Thumb">
+                        </div>
+                        <div class="blog-item-info">
+                            <h4 class="blog-title">
+                                <a href="blog-single.html">There are many variations passage have suffered available.</a>
+                            </h4>
+                            <a class="theme-btn" href="blog-single.html">Read More<i class="fas fa-arrow-right-long"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="blog-item wow fadeInUp" data-wow-delay=".25s">
+                        <div class="blog-date"><i class="fal fa-calendar-alt"></i> June 18, 2024</div>
+                        <div class="blog-item-img">
+                            <img src="{{ asset('/eduka/img/blog/01.jpg') }}" alt="Thumb">
+                        </div>
+                        <div class="blog-item-info">
+                            <h4 class="blog-title">
+                                <a href="blog-single.html">There are many variations passage have suffered available.</a>
+                            </h4>
+                            <a class="theme-btn" href="blog-single.html">Read More<i class="fas fa-arrow-right-long"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- pagination -->
+            <div class="pagination-area">
+                <div aria-label="Page navigation example">
+                    <ul class="pagination">
+                        <li class="page-item">
+                            <a class="page-link" href="#" aria-label="Previous">
+                                <span aria-hidden="true"><i class="far fa-arrow-left"></i></span>
+                            </a>
+                        </li>
+                        <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                        <li class="page-item"><a class="page-link" href="#">2</a></li>
+                        <li class="page-item"><a class="page-link" href="#">3</a></li>
+                        <li class="page-item">
+                            <a class="page-link" href="#" aria-label="Next">
+                                <span aria-hidden="true"><i class="far fa-arrow-right"></i></span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <!-- pagination end -->
+
+        </div>
+    </div>
+    <!-- event single area end -->
+
+</main>
+
+{% endblock %}

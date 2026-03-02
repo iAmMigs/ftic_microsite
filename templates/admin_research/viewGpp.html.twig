@@ -1,0 +1,99 @@
+{% extends 'base-adm.html.twig' %}
+
+{% block title %}ADMIN - FEU TECH{% endblock %}
+
+{% block body %}
+
+{# /* <style>
+li {
+    list-style-type: disc;  
+    margin-bottom: 0.5rem;
+}
+ul { 
+    list-style-type: disc; 
+    padding-left: 1.5rem; 
+}
+</style> */ #}
+
+<main class="main">
+
+    <!-- breadcrumb -->
+    <div class="site-breadcrumb" style="background: url({{ asset('/eduka/img/breadcrumb/sample1.jpg') }})">
+        <div class="container">
+            <h2 class="breadcrumb-title">POLICIES AND PROCEDURE</h2>
+        </div>
+    </div>
+    <!-- breadcrumb end -->
+
+    <!-- event single area -->
+    <div class="event-single-area py-120">
+        <div class="container">
+
+        <!-- Flash Message -->
+        {% for message in app.flashes('message') %}
+            <div class="alert alert-success">
+                {{ message }}
+            </div>
+        {% endfor %}
+
+                        
+        {% if gpp %}
+            <div class="row">
+                <div class="col-lg-9">
+                    <div class="event-details">
+
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <span class="site-title-tagline"><i class="far fa-book-open-reader"></i> POLICIES AND PROCEDURE </span>
+                            <p>
+                            {% if gpp.status == 1 %}
+                                ACTIVE 
+                            {% else %}
+                                NOT ACTIVE
+                            {% endif %}
+                            </p>
+                        </div>
+
+                        <div class="my-4">
+                            <p>{{ gpp.content|raw }}</p>
+                            
+                        </div>
+
+                    </div>
+                </div>
+                <div class="col-lg-3">
+                    <div class="widget event-single-info">
+                        <center>
+                            <a href="{{ path('admin_editGpp',{id: gpp.id}) }}" class="theme-btn col-lg-12">
+                                UPDATE PAGE
+                            </a>
+                        </center>
+                    </div>
+                </div>
+            </div>
+        {% else %}
+            <div class="row">
+                <div class="col-lg-8">
+                    <div class="alert alert-warning mt-4">
+                        This page hasn’t been created yet.
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="widget event-single-info">
+                        <center>
+                            <a href="{{ path('admin_createGpp') }}" class="theme-btn col-lg-12">
+                                <i class="fa fa-plus"></i> Create Page
+                            </a>
+                        </center>
+                    </div>
+                </div>
+            </div>
+        {% endif %}
+
+        </div>
+    </div>
+    <!-- event single area end -->
+
+</main>
+
+
+{% endblock %}

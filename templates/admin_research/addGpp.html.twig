@@ -1,0 +1,100 @@
+{% extends 'base-adm.html.twig' %}
+
+{% block title %}ADMIN - FEU TECH{% endblock %}
+
+
+{% block body %}
+
+<main class="main">
+
+    <!-- breadcrumb -->
+    <div class="site-breadcrumb" style="background: url({{ asset('/eduka/img/breadcrumb/sample1.jpg') }})">
+        <div class="container">
+            <h2 class="breadcrumb-title">POLICIES AND PROCEDURE PAGE</h2>
+        </div>
+    </div>
+    <!-- breadcrumb end -->
+
+    <!-- application -->
+    <div class="application bg pt-80 pb-80">
+        <div class="container">
+
+        <!-- Flash Message -->
+        {% for message in app.flashes('message') %}
+            <div class="alert alert-success">
+                {{ message }}
+            </div>
+        {% endfor %}
+
+            <div class="application-form">
+                <h3>
+                    <center> {{ form.vars.data.id is null ? 'CREATE PAGE' : 'UPDATE PAGE' }} </center>
+                </h3>
+                {{ form_start(form) }}
+
+                    <div class="row">
+                        {# <h5 class="mb-3"> Please fill </h5> #}
+                        <div class="col-lg-12">
+                            <div class="form-group">
+                                {# <label>Summary</label> #}
+                                {{ form_widget(form.content) }}
+                            </div>
+                        </div>
+                        <div class="col-lg-6">
+                            <div class="form-group">
+                                {{ form_row(form.status) }}
+                            </div>
+                        </div>
+                        
+                        {# <div class="col-lg-12">
+                            <button type="submit" class="theme-btn">
+                                {{ form.vars.data.id is null ? 'Save Article' : 'Update Article' }}
+                            <i class="fas fa-arrow-right-long"></i>
+                            </button>
+                        </div> 
+
+                        <a href="{{ path('admin_viewProgram', { id: program }) }}" class="btn btn-secondary">Cancel</a> #}
+
+                        <div class="col-lg-12 mt-3">
+                            <div class="d-flex justify-content-between">
+                                <a href="{{ path('admin_viewGpp') }}" class="theme-btn">
+                                    Cancel
+                                </a>
+
+                                <button type="submit" class="theme-btn">
+                                    {{ form.vars.data.id is null ? 'Save Page' : 'Update Page' }}
+                                    <i class="fas fa-arrow-right-long"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                    </div>
+
+                {{ form_end(form) }}
+                {# {{ ckeditor_js() }} #}
+            </div>
+        </div>
+    </div>
+    <!-- application end-->
+
+</main>
+
+<script src="https://cdn.ckeditor.com/4.22.1/full/ckeditor.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        if (typeof CKEDITOR !== 'undefined') {
+            // Replace the field id (check your inspector to confirm the ID)
+            CKEDITOR.replace('{{ form.content.vars.id }}', {
+                removePlugins: 'exportpdf',
+                extraPlugins: 'link', // ✅ ensures link plugin is loaded
+                height: 400,
+                versionCheck: false // ✅ disables version check to cke4.ckeditor.com
+            });
+            console.log('CKEditor initialized manually.');
+        } else {
+            console.error('CKEditor not loaded.');
+        }
+    });
+</script>
+
+{% endblock %}

@@ -1,0 +1,185 @@
+{% extends 'base-adm.html.twig' %}
+
+{% block title %}ADMIN - FEU TECH{% endblock %}
+
+{% block body %}
+
+
+<main class="main">
+
+    <!-- breadcrumb -->
+    <div class="site-breadcrumb" style="background: url({{ asset('/eduka/img/breadcrumb/sample1.jpg') }})">
+        <div class="container">
+            <h2 class="breadcrumb-title">RESEARCH</h2>
+        </div>
+    </div>
+    <!-- breadcrumb end -->
+    
+    <!-- blog area -->
+    <div class="blog-area bg pt-80 pb-80">
+        <div class="container">
+        
+            <div class="row">
+                <div class="col-lg-6 mx-auto">
+                    <div class="site-heading text-center">
+                        <span class="site-title-tagline"><i class="far fa-book-open-reader"></i> List of News</span>
+                        {# <h2 class="site-title">Total News: <span> {{ news|length }}</span></h2> #}
+                        <h2 class="site-title results-count">Showing {{ news|length }} of {{ totalCount }} News</h2>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Flash Message -->
+            {% for message in app.flashes('message') %}
+                <div class="alert alert-success">
+                    {{ message }}
+                </div>
+            {% endfor %}
+
+            <div class="row" id="all_news">
+                {% for n in news %}
+
+                    <div class="col-md-6 col-lg-4">
+                        <div class="blog-item wow fadeInUp" data-wow-delay=".25s">
+                            <div class="blog-item-img">
+                                {# <img src="{{ asset('/eduka/img/blog/01.jpg') }}" alt="Thumb"> #}
+                                <img src="{{ n.imgbanner }}" alt="Thumb">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-8">
+                        <div class="blog-item wow fadeInUp" data-wow-delay=".50s">
+                            <div class="blog-item-info">
+                                <div class="blog-item-meta">
+                                    <ul>
+                                        <i class="fal fa-calendar-alt"></i> {{ n.date|date('F d, Y') }}
+                                    </ul>
+                                </div>
+                                <h3 class="blog-title">
+                                    {{ n.title }}
+                                </h3>
+                                <p> 
+                                    {{ n.summary }}
+                                </p>
+                                <a class="theme-btn" href="/news/{{ n.id }}"> View </a>
+                                <a href="{{ path('admin_editNews',{id: n.id}) }}" class="theme-btn btn-primary"> Edit </a> 
+                                {# <a href="{{ path('admin_deleteNews',{id: n.id}) }}" class="btn btn-danger"> Delete </a>  #}
+                            </div>
+                        </div>
+                    </div>
+
+                {% endfor %}
+            </div>
+            
+            {# Loading Spinner #}
+            <div id="loading-spinner" class="text-center my-3" style="display: none;">
+                <div class="spinner-border text-primary" role="status">
+                    <span class="visually-hidden">Loading</span>
+                </div>
+            </div>
+            <div class="text-center">
+                <div id="loading-spinner" style="display:none; text-align: center;">
+                    <p>Loading more results</p>
+                </div>
+            </div>
+            
+            <p class="results-count">Showing {{ news|length }} of {{ totalCount }} News</p>
+        </div>
+    </div>
+    <!-- blog area end -->
+
+</main>
+
+<script>
+    let offset = {{ news|length }};
+    const limit = 5;
+    let loading = false;
+    let allLoaded = false;
+
+    function loadMoreResults() {
+        if (loading || allLoaded) return;
+
+        loading = true;
+        document.getElementById('loading-spinner').style.display = 'block';
+
+        fetch(`/view_news?offset=${offset}&limit=${limit}`, {
+            headers: {
+                'X-Requested-With': 'XMLHttpRequest'
+            }
+        })
+        .then(response => response.json())
+        .then(data => {
+            const container = document.getElementById('all_news');
+
+            data.allNews.forEach(news => {
+
+                const newsDate = news.date;
+
+                const html = `
+                    <div class="col-md-6 col-lg-4">
+                        <div class="blog-item wow fadeInUp" data-wow-delay=".25s">
+                            <div class="blog-item-img">
+                                <img src="${ news.imgbanner }" alt="Thumb">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-8">
+                        <div class="blog-item wow fadeInUp" data-wow-delay=".50s">
+                            <div class="blog-item-info">
+                                <div class="blog-item-meta">
+                                    <ul>
+                                        <i class="fal fa-calendar-alt"></i> ${ new Date(news.date).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }) } 
+                                    </ul>
+                                </div>
+                                <h3 class="blog-title">
+                                    ${ news.title }
+                                </h3>
+                                <p> 
+                                    ${ news.summary }
+                                </p>
+                                <a class="theme-btn" href="/news/${ news.id }"> View </a>
+                                <a href="/edit_news/${ news.id }" class="theme-btn btn-primary"> Edit </a> 
+                            </div>
+                        </div>
+                    </div>
+                `;
+                container.insertAdjacentHTML('beforeend', html);
+            });
+
+            offset += data.allNews.length;
+
+            const resultsCountElements = document.querySelectorAll('.results-count');
+            resultsCountElements.forEach(el => {
+                el.textContent = `Showing ${offset} of ${data.totalCount} News`;
+            });
+
+            if (offset >= data.totalCount || data.allNews.length < limit) {
+                allLoaded = true;
+            }
+        })
+        .catch(error => {
+            console.error('Error fetching results:', error);
+        })
+        .finally(() => {
+            loading = false;
+            document.getElementById('loading-spinner').style.display = 'none';
+        });
+    }
+
+    // Load more results when near bottom of the page
+    window.addEventListener('scroll', () => {
+        const scrollY = window.scrollY;
+        const viewportHeight = window.innerHeight;
+        const fullHeight = document.documentElement.scrollHeight;
+
+        if (scrollY + viewportHeight >= fullHeight - 100) {
+            loadMoreResults();
+        }
+    });
+
+    // Initial load
+    // loadMoreResults();
+</script>
+
+
+{% endblock %}

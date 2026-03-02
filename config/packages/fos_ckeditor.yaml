@@ -1,0 +1,8 @@
+fos_ck_editor:
+    base_path: 'https://cdn.ckeditor.com/4.22.1/full/'
+    js_path:   'https://cdn.ckeditor.com/4.22.1/full/ckeditor.js'
+    default_config: default
+    configs:
+        default:
+            toolbar: full
+            height: 400

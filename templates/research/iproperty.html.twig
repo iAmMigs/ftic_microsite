@@ -1,0 +1,121 @@
+{% extends 'base2.html.twig' %}
+
+{% block title %}RESEARCH - FEU TECH{% endblock %}
+
+{% block body %}
+
+
+<main class="main">
+
+    <!-- breadcrumb -->
+    <div class="site-breadcrumb" style="background: url({{ asset('/eduka/img/breadcrumb/research.png') }})">
+        <div class="container">
+            <br><br><br>
+            <h2 class="breadcrumb-title">Intellectual Property to Infinite Possibilities</h2>
+            <p style="color:white;"> At FEU Institute of Technology, we protect ideas and empower innovation. Our IP Policy ensures fair recognition and compliance with RA 8293, fueling creativity, research, and technological breakthroughs for a future of limitless opportunities. </p>
+            <br><br><br>
+        </div>
+    </div>
+    <!-- breadcrumb end -->
+
+<!-- event single area -->
+    <div class="event-single-area py-120">
+        <div class="container">
+
+                        
+        {% if ip %}
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="event-details">
+
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <span class="site-title-tagline"><i class="far fa-book-open-reader"></i> INTELLECTUAL PROPERTY </span>
+                        </div>
+
+                        <div class="my-4">
+                            <p>{{ ip.content|raw }}</p>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        {% else %}
+            <div class="row">
+                <div class="col-lg-10">
+                    <div class="alert alert-warning mt-4">
+                        This page hasn’t been created yet.
+                    </div>
+                </div>
+            </div>
+        {% endif %}
+
+        </div>
+    </div>
+    <!-- event single area end -->
+    
+    <!-- faq area -->
+    {# <div class="faq-area py-120">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-6 mx-auto">
+                    <div class="site-heading text-center">
+                        <span class="site-title-tagline"><i class="far fa-book-open-reader"></i> Intellectual Property</span>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="accordion" id="accordionExample">
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingOne">
+                                <button class="accordion-button" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                                    <span><i class="far fa-question"></i></span> What is IP?
+                                </button>
+                            </h2>
+                            <div id="collapseOne" class="accordion-collapse collapse show"
+                                aria-labelledby="headingOne" data-bs-parent="#accordionExample">
+                                <div class="accordion-body">
+                                    Intellectual Property (IP) refers to creations of the mind such as research outputs, 
+                                    scholarly works, software, designs, and artistic creations. The generation of knowledge 
+                                    and creation of technology plays a crucial role in driving economic growth and promoting 
+                                    sustainable development. At FEU Tech, we acknowledge the importance of protecting these 
+                                    creations and their creators to further promote innovation and responsible use of intellectual 
+                                    output. These contributions are safeguarded under our University IP Policy, aligned with the 
+                                    Intellectual Property Code of the Philippines (RA 8293) and FEU Tech’s commitment to Fortitude, 
+                                    Excellence, and Uprightness.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingTwo">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                                    <span><i class="far fa-question"></i></span> IP vs. IP Rights
+                                </button>
+                            </h2>
+                            <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo"
+                                data-bs-parent="#accordionExample">
+                                <div class="accordion-body">
+                                    <b>Intellectual Property (IP)</b>
+                                    <br>
+                                    A faculty member’s research paper, a student’s thesis, or a staff-developed software tool
+                                    <br><br>
+                                    <b>Intellectual Property RIghts (IPR)</b>
+                                    <br>
+                                    The legal protection that ensures proper ownership, recognition, and control over use
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div> #}
+    <!-- faq area end -->
+
+</main>
+
+
+{% endblock %}

@@ -1,0 +1,94 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}FTIC - FACILITIES{% endblock %}
+
+{% block body %}
+
+
+<main class="main">
+
+    <!-- breadcrumb -->
+    <div class="site-breadcrumb" style="background: url({{ asset('/eduka/img/slider/slide1-1.png') }})">
+        <div class="container">
+            <h2 class="breadcrumb-title"><i class="far fa-book-open-reader"></i> FACILITIES</h2>
+        </div>
+    </div>
+    <!-- breadcrumb end -->
+
+    <!-- gallery-area -->
+    <div class="gallery-area py-120">
+        <div class="container">
+            <div class="site-heading text-center">
+                {# <span class="site-title-tagline"><i class="far fa-book-open-reader"></i> Gallery</span> #}
+                <h2 class="site-title"> LOUNGE - STUDENTS</span></h2>
+            </div>
+            <div class="row popup-gallery">
+                <div class="col-md-4 wow fadeInUp" data-wow-delay=".25s">
+                    <div class="gallery-item">
+                        <div class="gallery-img">
+                            <img src="{{ asset('/eduka/img/gallery/sample1.jpg') }}" alt="">
+                        </div>
+                        <div class="gallery-content">
+                            <a class="popup-img gallery-link" href="{{ asset('/eduka/img/gallery/sample1.jpg') }}"><i
+                                    class="fal fa-plus"></i></a>
+                        </div>
+                    </div>
+                    <div class="gallery-item">
+                        <div class="gallery-img">
+                            <img src="{{ asset('/eduka/img/gallery/sample2.jpg') }}" alt="">
+                        </div>
+                        <div class="gallery-content">
+                            <a class="popup-img gallery-link" href="{{ asset('/eduka/img/gallery/sample2.jpg') }}"><i
+                                    class="fal fa-plus"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 wow fadeInUp" data-wow-delay=".50s">
+                    <div class="gallery-item">
+                        <div class="gallery-img">
+                            <img src="{{ asset('/eduka/img/gallery/tamlabs1.jpg') }}" alt="">
+                        </div>
+                        <div class="gallery-content">
+                            <a class="popup-img gallery-link" href="{{ asset('/eduka/img/gallery/tamlabs1.jpg') }}"><i
+                                    class="fal fa-plus"></i></a>
+                        </div>
+                    </div>
+                    <div class="gallery-item">
+                        <div class="gallery-img">
+                            <img src="{{ asset('/eduka/img/gallery/tamlabs2.jpg') }}" alt="">
+                        </div>
+                        <div class="gallery-content">
+                            <a class="popup-img gallery-link" href="{{ asset('/eduka/img/gallery/tamlabs2.jpg') }}"><i
+                                    class="fal fa-plus"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 wow fadeInUp" data-wow-delay=".75s">
+                    <div class="gallery-item">
+                        <div class="gallery-img">
+                            <img src="{{ asset('/eduka/img/gallery/sample3.jpg') }}" alt="">
+                        </div>
+                        <div class="gallery-content">
+                            <a class="popup-img gallery-link" href="{{ asset('/eduka/img/gallery/sample3.jpg') }}"><i
+                                    class="fal fa-plus"></i></a>
+                        </div>
+                    </div>
+                    <div class="gallery-item">
+                        <div class="gallery-img">
+                            <img src="{{ asset('/eduka/img/gallery/sample4.jpg') }}" alt="">
+                        </div>
+                        <div class="gallery-content">
+                            <a class="popup-img gallery-link" href="{{ asset('/eduka/img/gallery/sample4.jpg') }}"><i
+                                    class="fal fa-plus"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- gallery-area end -->
+
+</main>
+
+
+{% endblock %}

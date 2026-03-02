@@ -1,0 +1,93 @@
+{% extends 'base-adm.html.twig' %}
+
+{% block title %}ADMIN - FEU TECH{% endblock %}
+
+{% block body %}
+
+
+<main class="main">
+
+    <!-- breadcrumb -->
+    <div class="site-breadcrumb" style="background: url({{ asset('/eduka/img/breadcrumb/sample1.jpg') }})">
+        <div class="container">
+            <h2 class="breadcrumb-title">TAMLABS</h2>
+        </div>
+    </div>
+    <!-- breadcrumb end -->
+
+    <!-- application -->
+    <div class="application bg pt-80 pb-80">
+        <div class="container">
+
+        <!-- Flash Message -->
+        {% for message in app.flashes('message') %}
+            <div class="alert alert-success">
+                {{ message }}
+            </div>
+        {% endfor %}
+
+            <div class="application-form">
+                <h3>
+                    <center> {{ form.vars.data.id is null ? 'ADD TAMLABS' : 'UPDATE TAMLABS' }} </center>
+                </h3>
+                {{ form_start(form) }}
+
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="form-group">
+                                {{ form_row(form.startupname) }}
+                            </div>
+                        </div>
+                        <div class="col-lg-12">
+                            <div class="form-group">
+                                {{ form_row(form.productname) }}
+                            </div>
+                        </div>
+                        <div class="col-lg-12">
+                            <div class="form-group">
+                                {{ form_row(form.productdescription) }}
+                            </div>
+                        </div>
+                        <div class="col-lg-6">
+                            <div class="form-group">
+                                {{ form_row(form.image) }}
+                                {# <div id="photohelp" class="form-text">Please upload a photo sized (570 × 570) pixels. Max Upload Size: 1MB.</div> #}
+                            </div>
+                        </div>
+                        <div class="col-lg-6">
+                            <div class="form-group">
+                                {{ form_row(form.status) }}
+                            </div>
+                        </div>
+                        
+                        <div class="col-lg-12">
+                            <button type="submit" class="theme-btn">
+                                {{ form.vars.data.id is null ? 'Save' : 'Update' }}
+                            <i class="fas fa-arrow-right-long"></i>
+                            </button>
+                        </div> 
+
+                        {% if (form.vars.data.image != null) %} 
+                        <div class="col-lg-12">
+                            <div class="form-group">
+                                <center>
+                                <h3> Current Image </h3>
+                                    {# <img src="{{ asset('/eduka/img/blog/01.jpg') }}" alt="Thumb"> #}
+                                    <img src="{{ teams.image }}" alt="Thumb">
+                                </center>
+                            </div>
+                        </div>
+                        {% endif %}
+
+                    </div>
+
+                {{ form_end(form) }}
+            </div>
+        </div>
+    </div>
+    <!-- application end-->
+
+</main>
+
+
+{% endblock %}

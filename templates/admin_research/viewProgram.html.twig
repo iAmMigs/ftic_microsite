@@ -1,0 +1,244 @@
+{% extends 'base-adm.html.twig' %}
+
+{% block title %}ADMIN - FEU TECH{% endblock %}
+
+{% block body %}
+
+
+<main class="main">
+
+
+    <!-- event single area -->
+    <div class="event-single-area py-120">
+        <div class="container">
+
+        <!-- Flash Message -->
+        {% for message in app.flashes('message') %}
+            <div class="alert alert-success">
+                {{ message }}
+            </div>
+        {% endfor %}
+
+            <div class="row">
+                <div class="col-lg-8">
+                    <div class="event-details">
+                        <img src="{{ program.image }}" alt="">
+
+                        <div class="blog-meta">
+                            {# <div class="blog-meta-left">
+                            </div> #}
+                            {# <div class="blog-meta"> #}
+                                {# <a href="#" class="share-link"><i class="far fa-note"></i> Edit Image</a> #}
+                            {# </div> #}
+                        </div>
+                        
+                        {% if latestArticle %}
+
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <span class="site-title-tagline"><i class="far fa-book-open-reader"></i> {{ latestArticle.title }} </span>
+                            <p> <i class="fal fa-calendar-alt"></i> {{ latestArticle.date|date('F d, Y') }} </p>
+                        </div>
+
+                            <div class="my-4">
+                                <p>{{ latestArticle.content|raw }}</p>
+
+                                {# Show first image if exists #}
+                                {# {% if latestArticle.images|length > 0 %}
+                                    <img src="{{ asset('uploads/img_article/' ~ latestArticle.images[0].image) }}" alt="{{ latestArticle.title }}">
+                                {% endif %} #}
+                                <hr>
+
+                                <span class="site-title-tagline"><i class="far fa-book-open-reader"></i> Images </span> <br><br>
+                                {% if latestArticleImages|length > 0 %}
+                                    <div class="row">
+                                        {% for img in latestArticleImages %}
+                                            <div class="col-md-6 mb-4">
+                                                <img src="{{ asset('uploads/img_article/' ~ img.image) }}" alt="{{ latestArticle.title }}">
+                                                {# <div class="blog-meta">
+                                                    <a href="#" class="share-link"><i class="far fa-note"></i> Edit Image</a>
+                                                </div> #}
+                                            </div>
+                                        {% endfor %}
+                                    </div>
+                                {% endif %}
+                                
+                            </div>
+                        {% else %}
+                            <div class="alert alert-warning mt-4">
+                                {# No articles yet for this program. #}
+                                Coming soon.
+                            </div>
+                        {% endif %}
+
+                        {# <div class="my-4">
+                            <p> {{ program.progdesc }} </p>
+                        </div>
+
+                        <div class="mb-4">
+                            <p> {{ program.progdesc }} </p>
+                        </div> #}
+
+                        {# <div class="row">
+                            <div class="col-md-6 mb-4">
+                                <img src="{{ asset('/eduka/img/event/01.jpg') }}" alt="">
+                                <div class="blog-meta">
+                                    <a href="#" class="share-link"><i class="far fa-note"></i> Edit Image</a>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-4">
+                                <img src="{{ asset('/eduka/img/event/02.jpg') }}" alt="">
+                                <div class="blog-meta">
+                                    <a href="#" class="share-link"><i class="far fa-note"></i> Edit Image</a>
+                                </div>
+                            </div>
+                        </div> #}
+
+                        {# <div class="mb-4">
+                            <h3 class="mb-2">Who This Event Is For?</h3>
+                            <p>
+                                Ggenerators on the Internet tend to repeat predefined chunks as necessary, making
+                                this the first true generator on the Internet. It uses a dictionary of over 200
+                                Latin words, combined with a handful of model sentence structures, to generate Lorem
+                                Ipsum which looks reasonable. The generated Lorem Ipsum is therefore always free
+                                from repetition, injected humour, or non-characteristic words etc.
+                            </p>
+                        </div> #}
+
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="widget event-single-info">
+                        <center>
+                            <a href="{{ path('admin_addArticle', { id: program.id }) }}" class="theme-btn col-lg-12">
+                                <i class="fa fa-plus"></i> Add Article
+                            </a>
+                        </center>
+                        <br>
+                        <h4 class="widget-title">Program</h4>
+                        <p>
+                            {{ program.progname }}
+                        </p>
+                        <h4 class="widget-title">Description</h4>
+                        <p>
+                            {{ program.progdesc }}
+                        </p>
+
+                        {# <div class="event-content">
+                            <div class="event-content-single">
+                                <h5><a href="#">Event Date</a></h5>
+                                <p><i class="far fa-calendar-alt"></i> {{ program.date|date('F d, Y') }}</p>
+                            </div>
+                        </div> #}
+
+                    </div>
+
+                    {# <div class="widget event-author">
+                        <h4 class="widget-title">Event Organizer</h4>
+                        <div class="event-author-info">
+                            <img src="assets/img/event/author.jpg" alt="">
+                            <h5>Richard M Bell</h5>
+                            <p>It is a long established fact that a reader will be distracted by the readable
+                                content of a page when looking at its layout.</p>
+                        </div>
+                    </div> #}
+
+                </div>
+            </div>
+
+            {% if articlesWithImages is empty %}
+                {# <p>No articles yet for this program.</p> #}
+            {% else %}
+
+            <br><hr><br>
+
+            <div class="row">
+                <div class="col-lg-6 mx-auto">
+                    <div class="site-heading text-center">
+                        <span class="site-title-tagline"><i class="far fa-book-open-reader"></i> Articles</span>
+                    </div>
+                </div>
+            </div>
+
+            <div id="articles-wrapper">
+                {% include 'admin_research/_articles_section.html.twig' %}
+            </div>
+
+            {# <div class="row">
+
+            {% for item in articlesWithImages %}
+            
+                <div class="col-md-6 col-lg-4">
+                    <div class="blog-item wow fadeInUp" data-wow-delay=".25s">
+                        <div class="blog-date"><i class="fal fa-calendar-alt"></i> {{ item.article.date|date('F d, Y') }} </div>
+                        <div class="blog-item-img">
+                            {% if item.images|length > 0 %}
+                                <img src="{{ asset('uploads/img_article/' ~ item.images[0].image) }}" alt="{{ item.article.title }}">
+                            {% endif %}
+                        </div>
+                        <div class="blog-item-info">
+                            <h4 class="blog-title">
+                                {{ item.article.title }}
+                            </h4>
+                            <a class="theme-btn" href="{{ path('admin_viewArticle', {id: item.article.id}) }}" target="_blank">
+                                Read More<i class="fas fa-arrow-right-long"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            {% endfor %}
+
+            </div> #}
+            
+            {# <!-- pagination -->
+            <div class="pagination-area">
+                <div aria-label="Page navigation example">
+                    <ul class="pagination">
+                        <li class="page-item">
+                            <a class="page-link" href="#" aria-label="Previous">
+                                <span aria-hidden="true"><i class="far fa-arrow-left"></i></span>
+                            </a>
+                        </li>
+                        <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                        <li class="page-item"><a class="page-link" href="#">2</a></li>
+                        <li class="page-item"><a class="page-link" href="#">3</a></li>
+                        <li class="page-item">
+                            <a class="page-link" href="#" aria-label="Next">
+                                <span aria-hidden="true"><i class="far fa-arrow-right"></i></span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <!-- pagination end --> #}
+            
+            {% endif %}
+
+        </div>
+    </div>
+    <!-- event single area end -->
+
+    <script>
+    document.addEventListener('click', function (e) {
+        const link = e.target.closest('.pagination a');
+        if (link) {
+            e.preventDefault();
+            const url = link.getAttribute('href');
+
+            fetch(url, {
+                headers: { 'X-Requested-With': 'XMLHttpRequest' }
+            })
+            .then(response => response.text())
+            .then(html => {
+                document.querySelector('#articles-wrapper').innerHTML = html;
+                window.scrollTo({ top: document.querySelector('#articles-wrapper').offsetTop - 100, behavior: 'smooth' });
+            })
+            .catch(err => console.error('Pagination failed:', err));
+        }
+    });
+    </script>
+
+</main>
+
+
+{% endblock %}

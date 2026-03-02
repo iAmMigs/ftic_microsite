@@ -4,14 +4,26 @@ security:
         Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface: 'auto'
     # https://symfony.com/doc/current/security.html#loading-the-user-the-user-provider
     providers:
-        users_in_memory: { memory: null }
+        # used to reload user from session & other features (e.g. switch_user)
+        app_user_provider:
+            entity:
+                class: App\Entity\User
+                property: username
     firewalls:
         dev:
             pattern: ^/(_(profiler|wdt)|css|images|js)/
             security: false
         main:
             lazy: true
-            provider: users_in_memory
+            provider: app_user_provider
+            form_login:
+                login_path: app_login
+                check_path: app_login
+                enable_csrf: true
+            logout:
+                path: app_logout
+                # where to redirect after logout
+                target: app_login
 
             # activate different ways to authenticate
             # https://symfony.com/doc/current/security.html#the-firewall
@@ -23,7 +35,52 @@ security:
     # Note: Only the *first* access control that matches will be used
     access_control:
         # - { path: ^/admin, roles: ROLE_ADMIN }
-        # - { path: ^/profile, roles: ROLE_USER }
+        - { path: ^/register, roles: ROLE_USER }
+
+        - { path: ^/adm, roles: ROLE_USER }
+        
+        - { path: ^/create_news, roles: ROLE_USER }
+        - { path: ^/view_news, roles: ROLE_USER }
+        - { path: ^/edit_news, roles: ROLE_USER }
+        - { path: ^/news, roles: ROLE_USER }
+        - { path: ^/delete_news, roles: ROLE_USER }
+
+        - { path: ^/add_programs, roles: ROLE_USER }
+        - { path: ^/view_programs, roles: ROLE_USER }
+        - { path: ^/edit_programs, roles: ROLE_USER }
+
+        - { path: ^/view_orgchart, roles: ROLE_USER }
+        - { path: ^/add_team, roles: ROLE_USER }
+        - { path: ^/edit_team, roles: ROLE_USER }
+        
+        - { path: ^/program, roles: ROLE_USER }
+        - { path: ^/view_program, roles: ROLE_USER }
+        - { path: ^/view_article, roles: ROLE_USER }
+
+        - { path: ^/add_tamlabs, roles: ROLE_USER }
+        - { path: ^/view_tamlabs, roles: ROLE_USER }
+        - { path: ^/edit_tamlabs, roles: ROLE_USER }
+        
+        # Other admin works
+        - { path: ^/create_gpp, roles: ROLE_USER }
+        - { path: ^/view_gpp, roles: ROLE_USER }
+        - { path: ^/edit_gpp, roles: ROLE_USER }
+        
+        - { path: ^/create_ip, roles: ROLE_USER }
+        - { path: ^/view_ip, roles: ROLE_USER }
+        - { path: ^/edit_ip, roles: ROLE_USER }
+        
+        - { path: ^/create_ethics, roles: ROLE_USER }
+        - { path: ^/view_ethics, roles: ROLE_USER }
+        - { path: ^/edit_ethics, roles: ROLE_USER }
+        
+        - { path: ^/create_activities, roles: ROLE_USER }
+        - { path: ^/view_activities, roles: ROLE_USER }
+        - { path: ^/edit_activities, roles: ROLE_USER }
+        
+        - { path: ^/create_faqs, roles: ROLE_USER }
+        - { path: ^/view_faqs, roles: ROLE_USER }
+        - { path: ^/edit_faqs, roles: ROLE_USER }
 
 when@test:
     security:

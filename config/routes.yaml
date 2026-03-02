@@ -3,3 +3,11 @@ controllers:
         path: ../src/Controller/
         namespace: App\Controller
     type: attribute
+
+/ftic:
+  path: /ftic
+  controller: App\Controller\MainController::index
+  
+/research:
+  path: /research
+  controller: App\Controller\ResearchController::index

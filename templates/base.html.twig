@@ -1,5 +1,348 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
+
+<head>
+    <!-- meta tags -->
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="">
+    <meta name="keywords" content="">
+
+    <!-- title -->
+		<title>{% block title %}FTIC - FEU TECH{% endblock %}</title>
+
+    {# <link href="{{ asset('images/fitsealico1.ico') }}" rel="icon" type="image/x-icon" /> #}
+
+    <!-- favicon -->
+    <link rel="icon" type="image/x-icon" href="{{ asset('/eduka/img/logo/ftic_icon.png') }}">
+    {# <link rel="icon" type="image/x-icon" href="{{ asset('eduka/img/logo/favicon.png') }} assets/img/logo/favicon.png"> #}
+
+    <!-- css -->
+    <link rel="stylesheet" href="{{ asset('/eduka/css/bootstrap.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('/eduka/css/all-fontawesome.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('/eduka/css/animate.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('/eduka/css/magnific-popup.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('/eduka/css/owl.carousel.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('/eduka/css/style.css') }}">
+
+    <style>
+        .mega-menu .dropdown-menu {
+            /* max-height: 300px; */
+            max-width: 750px;
+            overflow-y: auto;
+        }
+    </style>
+
+</head>
+<body class="home-3">
+
+    <!-- preloader -->
+    <div class="preloader">
+        <div class="loader-book">
+            <div class="loader-book-page"></div>
+            <div class="loader-book-page"></div>
+            <div class="loader-book-page"></div>
+        </div>
+    </div>
+    <!-- preloader end -->
+
+
+    <!-- header area -->
+    <header class="header">
+        <!-- header top -->
+        <div class="header-top">
+            <div class="container ps-0">
+                <div class="header-top-wrap">
+                    <div class="header-top-left">
+                        <div class="header-top-social">
+                            <span>Follow Us: </span>
+                            <a href="https://www.facebook.com/feutechinnovationcenter" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                            <a href="https://www.instagram.com/feutechinnovcenter" target="_blank"><i class="fab fa-instagram"></i></a>
+                            <a href="https://www.tiktok.com/@feutechinnovcenter" target="_blank"><i class="fab fa-tiktok"></i></a>
+                            {# <a href="#"><i class="fab fa-whatsapp"></i></a> #}
+                        </div>
+                    </div>
+                    <div class="header-top-right">
+                        <div class="header-top-contact">
+                            <ul>
+                                <li>
+                                    <a href="#"><i class="far fa-location-dot"></i> 5th Floor FEU Manila Engineering Building</a>
+                                </li>
+                                <li>
+                                    <a href="mailto:innovate@fit.edu.ph"><i class="far fa-envelopes"></i> innovate@fit.edu.ph</a>
+                                </li>
+                                <li>
+                                    <a href="tel:+21236547898"><i class="far fa-phone-volume"></i> (02) 8281 8888 Local 251</a>
+                                </li>
+                                <li>
+                                    <a href="https://feutech.edu.ph/"><i class="far fa-arrow-left"></i>FEU Tech</a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="main-navigation">
+            <nav class="navbar navbar-expand-lg">
+                <div class="container position-relative">
+                    <a class="navbar-brand" href="{{ path('ftic_main') }}">
+                        <img src="{{ asset('/eduka/img/logo/fticlogo.png') }}" alt="logo">
+                    </a>
+                    <div class="mobile-menu-right">
+                        {# <div class="search-btn">
+                            <button type="button" class="nav-right-link search-box-outer"><i
+                                    class="far fa-search"></i></button>
+                        </div> #}
+                        <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#main_nav" aria-expanded="false" aria-label="Toggle navigation">
+                            <span class="navbar-toggler-mobile-icon"><i class="far fa-bars"></i></span>
+                        </button>
+                    </div>
+                    <div class="collapse navbar-collapse" id="main_nav">
+                        <ul class="navbar-nav">
+                            <li class="nav-item"><a class="nav-link" href="{{ path('ftic_main') }}">Home</a></li>
+                            <li class="nav-item"><a class="nav-link" href="{{ path('ftic_facilities') }}">Facilities</a></li>
+
+                            {# <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" href="{{ path('ftic_programs') }}" data-bs-toggle="dropdown">Programs</a>
+                                <ul class="dropdown-menu fade-down">
+                                    {% for p in progs %}
+                                        <li><a class="dropdown-item" href="{{ path('ftic_viewProgram',{id: p.id}) }}">{{ p.progname }}</a></li>
+                                    {% else %}
+                                        <li><em>No programs available</em></li>
+                                    {% endfor %}
+                                </ul>
+                            </li>    #}
+
+                            {# <li class="nav-item mega-menu dropdown">
+                                <a class="nav-link dropdown-toggle" href="{{ path('ftic_programs') }}" data-bs-toggle="dropdown">Programs</a>
+                                <div class="dropdown-menu fade-down">
+                                    <div class="mega-content">
+                                        <div class="container">
+                                            <div class="row">
+                                                <h5>Programs</h5>
+                                                <div class="col-12">
+                                                    <ul class="mega-menu-item">
+                                                        {% for p in progs %}
+                                                            <li><a class="dropdown-item" href="{{ path('ftic_viewProgram',{id: p.id}) }}">{{ p.progname }}</a></li>
+                                                        {% else %}
+                                                            <li><em>No programs available</em></li>
+                                                        {% endfor %}
+                                                    </ul>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </li> #}
+
+                            <li class="nav-item mega-menu dropdown">
+                                <a class="nav-link d-inline-block" href="{{ path('ftic_programs') }}">
+                                    Programs
+                                </a>
+
+                                <button class="btn btn-link nav-link dropdown-toggle d-inline-block p-0 ms-1"
+                                        type="button"
+                                        data-bs-toggle="dropdown"
+                                        aria-expanded="false">
+                                    <span class="visually-hidden">Toggle Programs</span>
+                                </button>
+
+                                <div class="dropdown-menu fade-down">
+                                    <div class="mega-content">
+                                    <div class="container">
+                                        <div class="row">
+                                        <h5>Programs</h5>
+                                        <div class="col-12">
+                                            <ul class="mega-menu-item">
+                                            {% for p in progs %}
+                                                <li>
+                                                <a class="dropdown-item" href="{{ path('ftic_viewProgram', {id: p.id}) }}">
+                                                    {{ p.progname }}
+                                                </a>
+                                                </li>
+                                            {% else %}
+                                                <li><em>No programs available</em></li>
+                                            {% endfor %}
+                                            </ul>
+                                        </div>
+                                        </div>
+                                    </div>
+                                    </div>
+                                </div>
+                                </li>
+
+
+                            <li class="nav-item"><a class="nav-link" href="{{ path('ftic_viewNews') }}">News</a></li>                    
+                            {# <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" href="{{ path('ftic_viewNews') }}" data-bs-toggle="dropdown">News</a>
+                                <ul class="dropdown-menu fade-down">
+                                    <li><a class="dropdown-item" href="{{ path('ftic_gallery') }}">Gallery</a></li>
+                                </ul>
+                            </li> #}
+                            <li class="nav-item"><a class="nav-link" href="{{ path('ftic_tamlabs') }}">TamLabs</a></li>
+                            <li class="nav-item"><a class="nav-link" href="{{ path('research_main') }}">Research</a></li>
+                            <li class="nav-item"><a class="nav-link" href="{{ path('ftic_gallery') }}">Gallery</a></li>
+                            <li class="nav-item"><a class="nav-link" href="{{ path('ftic_about') }}">About Us</a></li>
+                            <li class="nav-item"><a class="nav-link" href="{{ path('ftic_contact') }}">Contact Us</a></li>
+                        </ul>
+                        {# <div class="nav-right">
+                            <div class="search-btn">
+                                <button type="button" class="nav-right-link search-box-outer"><i
+                                        class="far fa-search"></i></button>
+                            </div>
+                            <div class="nav-right-btn mt-2">
+                                <a href="application-form.html" class="theme-btn"><span
+                                        class="fal fa-pencil"></span>Apply Now</a>
+                            </div>
+                        </div> #}
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+    <!-- header area end -->
+
+
+    <!-- popup search -->
+    {# <div class="search-popup">
+        <button class="close-search"><span class="far fa-times"></span></button>
+        <form action="#">
+            <div class="form-group">
+                <input type="search" name="search-field" placeholder="Search Here..." required>
+                <button type="submit"><i class="far fa-search"></i></button>
+            </div>
+        </form>
+    </div> #}
+    <!-- popup search end -->
+
+    <main class="main">
+        {% block body %}{% endblock %}
+    </main>
+
+    <!-- footer area -->
+    <footer class="footer-area">
+        <div class="footer-shape">
+            <img src="{{ asset('/eduka/img/shape/fticbg.png') }}" alt="">
+        </div>
+        <div class="footer-widget">
+            <div class="container">
+                <div class="row footer-widget-wrapper pt-100 pb-70">
+                    <div class="col-md-6 col-lg-6">
+                        <div class="footer-widget-box about-us">
+                            <a href="#" class="footer-logo">
+                                <img src="{{ asset('/eduka/img/logo/fticwhite.png') }}" alt="logo">
+                            </a>
+                            {# <p class="mb-3">
+                                We are many variations of passages available but the majority have suffered alteration
+                                in some form by injected humour words believable.
+                            </p> #}
+                            <ul class="footer-contact">
+                                <li><i class="far fa-phone"></i>(02) 8281 8888 Local 251</li>
+                                <li><i class="far fa-map-marker-alt"></i>5th Floor FEU Manila Engineering Building, Dr. Nicanor Reyes Sr. Street, Sampaloc, Manila, Philippines</li>
+                                <li><a href="mailto:innovate@fit.edu.ph"><i
+                                            class="far fa-envelope"></i>innovate@fit.edu.ph</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-6">
+                        <div class="footer-widget-box list">
+                            <h4 class="footer-widget-title">Quick Links</h4>
+                            <ul class="footer-list">
+                                <li><a href="{{ path('ftic_about') }}"><i class="fas fa-caret-right"></i> About Us</a></li>
+                                <li><a href="https://feutech.edu.ph/feutech/terms-and-conditions" target="_blank"><i class="fas fa-caret-right"></i> Terms and Conditions</a></li>
+                                <li><a href="https://feutech.edu.ph/feutech/privacy-policy" target="_blank"><i class="fas fa-caret-right"></i> Privacy policy</a></li>
+                                <li><a href="{{ path('ftic_faqs') }}" target="_blank"><i class="fas fa-caret-right"></i> FAQ's</a></li>
+                                <li><a href="{{ path('ftic_contact') }}"><i class="fas fa-caret-right"></i> Contact Us</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    {# <div class="col-md-6 col-lg-3">
+                        <div class="footer-widget-box list">
+                            <h4 class="footer-widget-title">Our Campus</h4>
+                            <ul class="footer-list">
+                                <li><a href="#"><i class="fas fa-caret-right"></i> Campus Safety</a></li>
+                                <li><a href="#"><i class="fas fa-caret-right"></i> Student Activities</a></li>
+                                <li><a href="#"><i class="fas fa-caret-right"></i> Academic Department</a></li>
+                                <li><a href="#"><i class="fas fa-caret-right"></i> Planning & Administration</a></li>
+                                <li><a href="#"><i class="fas fa-caret-right"></i> Office Of The Chancellor</a></li>
+                                <li><a href="#"><i class="fas fa-caret-right"></i> Facility Services</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                        <div class="footer-widget-box list">
+                            <h4 class="footer-widget-title">Newsletter</h4>
+                            <div class="footer-newsletter">
+                                <p>Subscribe Our Newsletter To Get Latest Update And News</p>
+                                <div class="subscribe-form">
+                                    <form action="#">
+                                        <input type="email" class="form-control" placeholder="Your Email">
+                                        <button class="theme-btn" type="submit">
+                                            Subscribe Now <i class="far fa-paper-plane"></i>
+                                        </button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div> #}
+
+                </div>
+            </div>
+        </div>
+        <div class="copyright">
+            <div class="container">
+                <div class="copyright-wrapper">
+                    <div class="row">
+                        <div class="col-md-6 align-self-center">
+                            <p class="copyright-text">
+                                &copy; Copyright <span id="date"></span> <a href="#"> Eduka </a> All Rights Reserved.
+                            </p>
+                        </div>
+                        <div class="col-md-6 align-self-center">
+                            <ul class="footer-social">
+                                <li><a href="https://www.facebook.com/feutechinnovationcenter" target="_blank"><i class="fab fa-facebook-f"></i></a></li>
+                                {# <li><a href="#"><i class="fab fa-whatsapp"></i></a></li>
+                                <li><a href="#"><i class="fab fa-linkedin-in"></i></a></li>
+                                <li><a href="#"><i class="fab fa-youtube"></i></a></li> #}
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- footer area end -->
+    
+    <!-- scroll-top -->
+    <a href="#" id="scroll-top"><i class="far fa-arrow-up-from-arc"></i></a>
+    <!-- scroll-top end -->
+
+    <!-- js -->
+    
+
+
+    <script src="{{ asset('/eduka/js/jquery-3.7.1.min.js') }}"></script>
+    <script src="{{ asset('/eduka/js/modernizr.min.js') }}"></script>
+    <script src="{{ asset('/eduka/js/bootstrap.bundle.min.js') }}"></script>
+    <script src="{{ asset('/eduka/js/imagesloaded.pkgd.min.js') }}"></script>
+    <script src="{{ asset('/eduka/js/jquery.magnific-popup.min.js') }}"></script>
+    <script src="{{ asset('/eduka/js/isotope.pkgd.min.js') }}"></script>
+    <script src="{{ asset('/eduka/js/jquery.appear.min.js') }}"></script>
+    <script src="{{ asset('/eduka/js/jquery.easing.min.js') }}"></script>
+    <script src="{{ asset('/eduka/js/owl.carousel.min.js') }}"></script>
+    <script src="{{ asset('/eduka/js/counter-up.js') }}"></script>
+    <script src="{{ asset('/eduka/js/wow.min.js') }}"></script>
+    <script src="{{ asset('/eduka/js/main.js') }}"></script>
+
+</body>
+
+</html>
+
+{# <html>
     <head>
         <meta charset="UTF-8">
         <title>{% block title %}Welcome!{% endblock %}</title>
@@ -14,4 +357,4 @@
     <body>
         {% block body %}{% endblock %}
     </body>
-</html>
+</html> #}
